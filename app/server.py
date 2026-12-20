@@ -2213,11 +2213,20 @@ async def trade_decision(snapshot: MarketSnapshot):
         if hasattr(llm_client, 'client') and hasattr(llm_client.client, 'chat'):
             kwargs["response_format"] = {"type": "json_object"}
         
+        from app import ai_gates
+        conn = portfolio_manager._get_conn()
         try:
-            result_str = await asyncio.wait_for(llm_client.chat(messages, **kwargs), timeout=TRADE_LLM_DEADLINE)
-        except asyncio.TimeoutError:
-            raise TimeoutError(f"no LLM answer within the {TRADE_LLM_DEADLINE:.0f}s /trade deadline") from None
-        decision_dict = JSONResponseParser.parse(result_str)
+            gate_enabled = ai_gates.enabled(conn, snapshot.bot_id)
+        finally:
+            conn.close()
+        if not gate_enabled:
+            decision_dict = ai_gates.technical_decision(snapshot, is_flowrsi, is_judas)
+        else:
+            try:
+                result_str = await asyncio.wait_for(llm_client.chat(messages, **kwargs), timeout=TRADE_LLM_DEADLINE)
+            except asyncio.TimeoutError:
+                raise TimeoutError(f"no LLM answer within the {TRADE_LLM_DEADLINE:.0f}s /trade deadline") from None
+            decision_dict = JSONResponseParser.parse(result_str)
         
         # Inject metadata if not in response
         if "request_id" not in decision_dict or not decision_dict["request_id"]:

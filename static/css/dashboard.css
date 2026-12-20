@@ -2544,3 +2544,24 @@ body.sidebar-collapsed .tv-chart-view-panel.is-fullscreen {
     }
 }
 
+/* Keyboard command palette and AI Hub operator controls. */
+.quick-dialog{width:min(580px,calc(100vw - 28px));max-height:85vh;margin:8vh auto;padding:0;background:#222e2e;color:#e3eaea;border:1px solid #566461;border-radius:22px;box-shadow:0 24px 90px #0009;overflow:auto}
+.quick-dialog::backdrop{background:#06100dcc;backdrop-filter:blur(5px)}
+.quick-search{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid #ffffff18;color:#e9a45f}
+.quick-search input{min-width:0;flex:1;padding:10px 12px;color:#e3eaea;background:#ffffff06;border:1px solid #66726d;border-radius:10px;font:inherit}
+.quick-search strong{flex:1;color:#e3eaea}
+.quick-close{background:transparent;border:0;color:#b6c4bf;cursor:pointer;padding:7px}
+.quick-results{display:flex;flex-direction:column;gap:7px;padding:18px 20px;max-height:55vh;overflow:auto}
+.quick-row{display:flex;align-items:center;gap:10px;width:100%;padding:12px 15px;border:1px solid #62716b;border-radius:11px;background:#ffffff04;color:#e3eaea;cursor:pointer;font:inherit;text-align:left}
+.quick-row strong{flex:1;overflow-wrap:anywhere;font-size:14px}
+.quick-row svg{width:17px;height:17px;color:#e9a45f;flex-shrink:0}
+.quick-row code{font-size:12px;color:#9caea6}
+.quick-row.selected,.quick-row:hover,.quick-row:focus-visible{background:#d6eee21a;border-color:#a4b9af;outline:2px solid #a4b9af44}
+.quick-dialog footer{padding:12px 20px;border-top:1px solid #ffffff18;color:#aabbb3;font-size:12px}
+.gate-description{padding:14px 20px 0;font-size:13px;color:#bdc9c3}
+.gate-toolbar{display:flex;flex-wrap:wrap;gap:8px;padding:12px 20px 0}
+.gate-off{color:#ff9f91;border-color:#cc6f60}
+.quick-row .gate-enabled{color:#91d7af}.quick-row .gate-disabled{color:#ffad9e}
+.quick-row input{accent-color:#8fb8a0;width:17px;height:17px}
+.topbar-action-btn kbd{font-size:10px;color:var(--text-muted);border:1px solid var(--border);border-radius:4px;padding:1px 4px}
+@media(max-width:600px){.quick-dialog{margin:4vh auto}.quick-search,.quick-results{padding:14px}.quick-row{padding:11px}.quick-row strong{font-size:13px}}
