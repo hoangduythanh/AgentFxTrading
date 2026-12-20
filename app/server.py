@@ -187,8 +187,11 @@ async def lifespan(app: FastAPI):
     # job is not running in *its* DB, and a test run points at a throwaway SQLite file.
     from app.backtest_worker import backtest_worker
     backtest_task = None
+    review_task = None
     if not is_running_under_test():
         backtest_task = asyncio.create_task(backtest_worker.run_loop())
+        from app.ai_review import review_loop
+        review_task = asyncio.create_task(review_loop())
 
     yield
 
@@ -206,6 +209,12 @@ async def lifespan(app: FastAPI):
             await backtest_task
         except asyncio.CancelledError:
             pass
+    if review_task:
+        review_task.cancel()
+        try:
+            await review_task
+        except asyncio.CancelledError:
+            pass
 
 app = FastAPI(title="TMS+ORB Agent Server", lifespan=lifespan)
 
@@ -216,6 +225,8 @@ app.mount("/static", StaticFiles(directory=str(PROJECT_ROOT / "static")), name="
 app.include_router(dashboard_router)
 from app.backtest_api import router as backtest_router
 app.include_router(backtest_router)
+from app.ai_review_api import router as ai_review_router
+app.include_router(ai_review_router)
 @app.get("/favicon.ico", include_in_schema=False)
 async def favicon():
     favicon_path = PROJECT_ROOT / "static" / "favicon.png"

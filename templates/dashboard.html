@@ -6,6 +6,7 @@
     <title>AgentFxTrading Dashboard</title>
     <link rel="stylesheet" href="/static/css/dashboard.css?v=20261220_quick_controls">
     <script src="/static/js/quick-controls.js?v=20261220" defer></script>
+    <script src="/static/js/ai-reviews.js?v=20261220" defer></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="/static/js/backtest.js?v=20260927_btpage" defer></script>
@@ -938,6 +939,23 @@
 
             <!-- AI Thinking & Decisions Mini-Feed View -->
             <div id="view-decisions" class="view-section">
+                <section class="panel" id="ai-review-panel">
+                    <div class="panel-header"><span class="panel-title">AI Log Review &amp; Parameter Proposals</span><button id="ai-review-refresh" type="button" class="log-btn">Làm mới</button></div>
+                    <div class="ai-review-body">
+                        <p class="td-dim">AI đọc log và lịch sử lệnh để đề xuất tham số thử nghiệm. Chỉ cập nhật khi bạn duyệt từng đề xuất; chưa kiểm chứng bằng backtest. Áp dụng yêu cầu bot không có vị thế mở và sẽ tạo lại container để nạp tham số. Bot đang dừng sẽ tiếp tục dừng.</p>
+                        <div class="ai-review-form">
+                            <label>Bot <select id="ai-review-bot" class="log-select"><option value="">Đang tải…</option></select></label>
+                            <label>Review mỗi (giờ) <input id="ai-review-interval" type="number" value="24" min="1" max="168" class="log-input"></label>
+                            <label>Đọc dữ liệu (giờ gần nhất) <input id="ai-review-lookback" type="number" value="168" min="1" max="720" class="log-input"></label>
+                            <label class="ai-review-toggle"><input id="ai-review-enabled" type="checkbox"> Bật lịch review</label>
+                            <button id="ai-review-save" type="button" class="log-btn">Lưu lịch</button>
+                            <button id="ai-review-run" type="button" class="log-btn">Review ngay</button>
+                        </div>
+                        <p id="ai-review-next" class="td-dim"></p>
+                        <div id="ai-review-status" role="status" aria-live="polite"></div>
+                        <div id="ai-review-list"></div>
+                    </div>
+                </section>
                 <section class="panel">
                     <div class="panel-header ai-feed-panel-header">
                         <div class="panel-header-left">

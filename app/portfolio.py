@@ -183,6 +183,8 @@ class PortfolioManager:
             risk_limits.init_schema(conn)
             bot_controls.init_schema(conn)
             ai_gates.init_schema(conn)
+            from app.ai_review_store import init_schema as init_ai_review_schema
+            init_ai_review_schema(conn)
             backtest_store.init_schema(conn)
             conn.commit()
             self._paused_bots = bot_controls.load_paused(conn)

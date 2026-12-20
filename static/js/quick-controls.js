@@ -12,6 +12,7 @@
         ['Backtest & Grid Lab', 'backtest', 'view-backtest', 'flask-conical', 'kiem thu'],
         ['Xếp Hạng Quant', 'leaderboard', 'view-leaderboard', 'trophy', 'xep hang'],
         ['AI Thinking & Gate', 'ai', 'view-decisions', 'sparkles', 'ai hub'],
+        ['AI Review & Tối Ưu Tham Số', 'ai-review', 'view-decisions', 'calendar-clock', 'lich review log toi uu tham so approve', 'ai-review-panel'],
         ['Tin Đỏ & Shield', 'news', 'view-news', 'newspaper', 'tin do tin tuc lich kinh te'],
         ['Lịch Sử Lệnh', 'history', 'view-dashboard', 'history', 'lich su lenh', 'history-table'],
         ['Giới Hạn Rủi Ro', 'risk', 'view-risk', 'shield-alert', 'gioi han rui ro'],
